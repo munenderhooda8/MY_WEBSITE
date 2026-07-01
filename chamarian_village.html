@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chamarian Village - ग्राम चमारियान</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #1a6b3c;
+    --primary-light: #2d9e5e;
+    --primary-dark: #0f4526;
+    --accent: #f5a623;
+    --accent2: #e8734a;
+    --text: #1a2332;
+    --text-muted: #6b7a8d;
+    --border: #d1dde8;
+    --danger: #e53935;
+    --success: #2e7d32;
+    --info: #1565c0;
+    --warn: #e65100;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --font: 'Inter', sans-serif;
+    --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1923;
+    --card: #1a2635;
+    --text: #e8edf3;
+    --text-muted: #8a9ab0;
+    --border: #2a3d52;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  [data-theme="green"] {
+    --bg: #e8f5e9; --card: #fff; --primary: #2e7d32; --primary-light: #43a047;
+  }
+  [data-theme="saffron"] {
+    --bg: #fff3e0; --card: #fff; --primary: #e65100; --primary-light: #ef6c00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; transition: all 0.3s; }
+  body.hindi { font-family: var(--font-hindi); }
+
+  /* SCREENS */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== LANDING ===== */
+  #landing {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    align-items: center; justify-content: center; text-align: center; padding: 40px 20px;
+  }
+  .village-emblem { width: 100px; height: 100px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 48px; border: 3px solid rgba(255,255,255,0.3); }
+  .village-title { color: white; font-size: 2.4rem; font-weight: 700; margin-bottom: 6px; }
+  .village-subtitle { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 40px; }
+  .landing-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn { padding: 14px 28px; border-radius: 10px; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-white { background: white; color: var(--primary); }
+  .btn-white:hover { background: #f0f0f0; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+  .btn-outline { background: transparent; color: white; border: 2px solid white; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-accent { background: var(--accent); color: #333; }
+  .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+  .btn-xs { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+  .lang-fab { position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: var(--primary); color: white; border: none; cursor: pointer; border-radius: 50px; padding: 12px 20px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .lang-fab:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+  /* ===== AUTH ===== */
+  .auth-screen { align-items: center; justify-content: center; padding: 20px; }
+  .auth-card { background: var(--card); border-radius: var(--radius); padding: 40px; max-width: 420px; width: 100%; box-shadow: var(--shadow); }
+  .auth-header { text-align: center; margin-bottom: 30px; }
+  .auth-icon { font-size: 3rem; margin-bottom: 12px; }
+  .auth-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+  .auth-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  input, select, textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: var(--card); color: var(--text); transition: border 0.2s; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .back-link { text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 0.88rem; cursor: pointer; }
+  .back-link span { color: var(--primary); font-weight: 600; cursor: pointer; }
+
+  /* ===== MAIN APP ===== */
+  .topbar { background: var(--primary); color: white; padding: 14px 20px; display: flex; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+  .topbar-logo { font-size: 1.4rem; }
+  .topbar-title { flex: 1; font-weight: 700; font-size: 1.1rem; }
+  .topbar-title small { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.8; }
+  .topbar-actions { display: flex; gap: 8px; }
+  .icon-btn { background: rgba(255,255,255,0.15); border: none; color: white; cursor: pointer; border-radius: 8px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: background 0.2s; }
+  .icon-btn:hover { background: rgba(255,255,255,0.25); }
+  .badge { background: var(--danger); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.68rem; font-weight: 700; display: flex; align-items: center; justify-content: center; position: absolute; top: -4px; right: -4px; }
+  .icon-btn { position: relative; }
+
+  .main-content { flex: 1; padding: 20px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  /* NAV TABS */
+  .nav-tabs { display: flex; gap: 4px; background: var(--card); padding: 6px; border-radius: var(--radius); margin-bottom: 24px; box-shadow: var(--shadow); overflow-x: auto; }
+  .nav-tab { flex: 1; padding: 10px 16px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: all 0.2s; font-family: inherit; }
+  .nav-tab.active { background: var(--primary); color: white; font-weight: 600; }
+  .nav-tab:hover:not(.active) { background: var(--bg); color: var(--text); }
+
+  /* CARDS */
+  .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .card-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .section-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 8px; }
+
+  /* USER LIST */
+  .user-item { background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 14px; transition: transform 0.2s; }
+  .user-item:hover { transform: translateX(4px); }
+  .user-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; flex-shrink: 0; }
+  .user-info { flex: 1; }
+  .user-name { font-weight: 600; font-size: 1rem; }
+  .user-meta { color: var(--text-muted); font-size: 0.82rem; margin-top: 3px; }
+  .user-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* PROFILE GRID */
+  .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+  .profile-field { background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+  .field-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .field-value { font-size: 0.95rem; font-weight: 500; color: var(--text); word-break: break-word; }
+
+  /* ISSUE ITEMS */
+  .issue-item { background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--accent2); }
+  .issue-item.resolved { border-left-color: var(--success); opacity: 0.8; }
+  .issue-title { font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .issue-body { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px; }
+  .issue-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .tag { padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+  .tag-pending { background: #fff3e0; color: #e65100; }
+  .tag-resolved { background: #e8f5e9; color: #2e7d32; }
+  .tag-new { background: #e3f2fd; color: #1565c0; }
+  .tag-info { background: #e8eaf6; color: #3949ab; }
+
+  /* PENDING REQUESTS */
+  .req-item { background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .req-title { font-weight: 600; margin-bottom: 8px; }
+  .req-changes { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+  .req-changes span { color: var(--primary); font-weight: 500; }
+  .req-actions { display: flex; gap: 8px; }
+
+  /* ALERT */
+  .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+  .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .alert-error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+  .alert-info { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+  .alert-warn { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--card); border-radius: var(--radius); padding: 30px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; transform: scale(0.95); transition: transform 0.2s; }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+
+  /* SETTINGS */
+  .settings-section { margin-bottom: 28px; }
+  .settings-label { font-weight: 600; font-size: 1rem; margin-bottom: 14px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .theme-btn { padding: 14px 10px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; text-align: center; transition: all 0.2s; background: var(--card); color: var(--text); }
+  .theme-btn.active { border-color: var(--primary); color: var(--primary); }
+  .theme-btn:hover { border-color: var(--primary-light); }
+
+  /* GROUP/FAMILY */
+  .family-card { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid #c8e6c9; }
+  .family-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .family-name { font-weight: 700; font-size: 1.05rem; }
+  .family-members { display: flex; flex-wrap: wrap; gap: 8px; }
+  .member-chip { background: white; border: 1px solid #c8e6c9; border-radius: 20px; padding: 5px 12px; font-size: 0.83rem; display: flex; align-items: center; gap: 6px; }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-card { background: var(--card); border-radius: var(--radius); padding: 18px; text-align: center; box-shadow: var(--shadow); }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+
+  /* MISC */
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+  .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .flex-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .flex-1 { flex: 1; }
+  input[type="checkbox"] { width: auto; cursor: pointer; }
+  .search-bar { padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: var(--card); color: var(--text); width: 100%; margin-bottom: 16px; font-family: inherit; }
+  .search-bar:focus { outline: none; border-color: var(--primary); }
+  textarea { resize: vertical; min-height: 80px; }
+  .watermark { color: var(--text-muted); font-size: 0.78rem; text-align: center; padding: 16px; }
+
+  @media(max-width:600px) {
+    .input-row { grid-template-columns: 1fr; }
+    .theme-grid { grid-template-columns: repeat(2,1fr); }
+    .profile-grid { grid-template-columns: 1fr 1fr; }
+    .village-title { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE FAB -->
+<button class="lang-fab" onclick="toggleLang()" id="langBtn">🌐 हिंदी</button>
+
+<!-- ===== SCREEN: LANDING ===== -->
+<div class="screen active" id="landing">
+  <div class="village-emblem">🏡</div>
+  <div class="village-title" data-en="Chamarian Village" data-hi="ग्राम चमारियान">Chamarian Village</div>
+  <div class="village-subtitle" data-en="Village Information Management System" data-hi="ग्राम सूचना प्रबंधन प्रणाली">Village Information Management System</div>
+  <div style="color:rgba(255,255,255,0.6);margin-bottom:32px;font-size:0.9rem;" data-en="Haryana, India" data-hi="हरियाणा, भारत">Haryana, India</div>
+  <div class="landing-btns">
+    <button class="btn btn-white" onclick="showScreen('login-user')">
+      👤 <span data-en="User Login" data-hi="उपयोगकर्ता लॉगिन">User Login</span>
+    </button>
+    <button class="btn btn-outline" onclick="showScreen('register')">
+      📝 <span data-en="Register" data-hi="पंजीकरण">Register</span>
+    </button>
+    <button class="btn btn-outline" onclick="showScreen('login-admin')">
+      🔐 <span data-en="Admin Login" data-hi="व्यवस्थापक लॉगिन">Admin Login</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: USER LOGIN ===== -->
+<div class="screen auth-screen" id="login-user">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">🔑</div>
+      <div class="auth-title" data-en="User Login" data-hi="उपयोगकर्ता लॉगिन">User Login</div>
+      <div class="auth-sub" data-en="Chamarian Village Portal" data-hi="चमारियान ग्राम पोर्टल">Chamarian Village Portal</div>
+    </div>
+    <div id="login-err" class="alert alert-error" style="display:none;"></div>
+    <div class="form-group">
+      <label data-en="Mobile Number" data-hi="मोबाइल नंबर">Mobile Number</label>
+      <input type="tel" id="login-mobile" placeholder="10-digit mobile number" maxlength="10">
+    </div>
+    <div class="form-group">
+      <label data-en="Password" data-hi="पासवर्ड">Password</label>
+      <input type="password" id="login-pass" placeholder="Enter password">
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="userLogin()">
+      <span data-en="Login" data-hi="लॉगिन">Login</span>
+    </button>
+    <div class="back-link" style="margin-top:12px;">
+      <span data-en="Don't have account?" data-hi="खाता नहीं है?">Don't have account?</span>
+      <span onclick="showScreen('register')" data-en=" Register here" data-hi=" यहाँ पंजीकरण करें"> Register here</span>
+    </div>
+    <div class="back-link"><span onclick="showScreen('landing')" data-en="← Back" data-hi="← वापस">← Back</span></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: REGISTER ===== -->
+<div class="screen auth-screen" id="register">
+  <div class="auth-card" style="max-width:520px;">
+    <div class="auth-header">
+      <div class="auth-icon">📝</div>
+      <div class="auth-title" data-en="Register" data-hi="पंजीकरण">Register</div>
+      <div class="auth-sub" data-en="Join Chamarian Village Portal" data-hi="चमारियान ग्राम पोर्टल से जुड़ें">Join Chamarian Village Portal</div>
+    </div>
+    <div id="reg-err" class="alert alert-error" style="display:none;"></div>
+    <div id="reg-ok" class="alert alert-success" style="display:none;"></div>
+    <div class="input-row">
+      <div class="form-group">
+        <label data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+        <input type="text" id="reg-name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label data-en="Father's Name" data-hi="पिता का नाम">Father's Name</label>
+        <input type="text" id="reg-father" placeholder="Father's name">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="form-group">
+        <label data-en="Mother's Name" data-hi="माता का नाम">Mother's Name</label>
+        <input type="text" id="reg-mother" placeholder="Mother's name">
+      </div>
+      <div class="form-group">
+        <label data-en="Date of Birth" data-hi="जन्म तिथि">Date of Birth</label>
+        <input type="date" id="reg-dob">
+      </div>
+    </div>
+    <div class="input-row">
+      <div class="form-group">
+        <label data-en="Mobile Number" data-hi="मोबाइल नंबर">Mobile Number</label>
+        <input type="tel" id="reg-mobile" placeholder="10-digit" maxlength="10">
+      </div>
+      <div class="form-group">
+        <label data-en="Job / Occupation" data-hi="नौकरी / व्यवसाय">Job / Occupation</label>
+        <input type="text" id="reg-job" placeholder="e.g. Farmer, Teacher">
+      </div>
+    </div>
+    <div class="form-group">
+      <label data-en="Address" data-hi="पता">Address</label>
+      <input type="text" id="reg-address" placeholder="House No, Street, Village">
+    </div>
+    <div class="input-row">
+      <div class="form-group">
+        <label data-en="Password" data-hi="पासवर्ड">Password</label>
+        <input type="password" id="reg-pass" placeholder="Create password">
+      </div>
+      <div class="form-group">
+        <label data-en="Confirm Password" data-hi="पासवर्ड दोहराएं">Confirm Password</label>
+        <input type="password" id="reg-pass2" placeholder="Repeat password">
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px;" onclick="doRegister()">
+      <span data-en="Register Now" data-hi="अभी पंजीकरण करें">Register Now</span>
+    </button>
+    <div class="back-link"><span onclick="showScreen('login-user')" data-en="Already registered? Login" data-hi="पहले से पंजीकृत? लॉगिन करें">Already registered? Login</span></div>
+    <div class="back-link"><span onclick="showScreen('landing')" data-en="← Back" data-hi="← वापस">← Back</span></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: ADMIN LOGIN ===== -->
+<div class="screen auth-screen" id="login-admin">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">🔐</div>
+      <div class="auth-title" data-en="Admin Login" data-hi="व्यवस्थापक लॉगिन">Admin Login</div>
+      <div class="auth-sub" data-en="Chamarian Village Administration" data-hi="चमारियान ग्राम प्रशासन">Chamarian Village Administration</div>
+    </div>
+    <div id="admin-err" class="alert alert-error" style="display:none;"></div>
+    <div class="form-group">
+      <label data-en="Admin Mobile Number" data-hi="व्यवस्थापक मोबाइल नंबर">Admin Mobile Number</label>
+      <input type="tel" id="admin-mobile" placeholder="Admin mobile" maxlength="10">
+    </div>
+    <div class="form-group">
+      <label data-en="Admin Password" data-hi="व्यवस्थापक पासवर्ड">Admin Password</label>
+      <input type="password" id="admin-pass" placeholder="Enter admin password">
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">
+      <span data-en="Login as Admin" data-hi="व्यवस्थापक के रूप में लॉगिन">Login as Admin</span>
+    </button>
+    <div class="back-link"><span onclick="showScreen('landing')" data-en="← Back" data-hi="← वापस">← Back</span></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: USER DASHBOARD ===== -->
+<div class="screen" id="user-dashboard">
+  <div class="topbar">
+    <span class="topbar-logo">🏡</span>
+    <div class="topbar-title">
+      <span data-en="My Profile" data-hi="मेरी प्रोफाइल">My Profile</span>
+      <small id="user-topbar-name">Chamarian Village</small>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="showUserTab('issues')" title="Issues">🚨</button>
+      <button class="icon-btn" onclick="showUserTab('settings')" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="logout()" title="Logout">🚪</button>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showUserTab('profile')" id="utab-profile" data-en="My Profile" data-hi="मेरी प्रोफाइल">My Profile</button>
+      <button class="nav-tab" onclick="showUserTab('edit')" id="utab-edit" data-en="Request Edit" data-hi="संपादन अनुरोध">Request Edit</button>
+      <button class="nav-tab" onclick="showUserTab('issues')" id="utab-issues" data-en="Issues" data-hi="समस्याएं">Issues</button>
+      <button class="nav-tab" onclick="showUserTab('family')" id="utab-family" data-en="Family Group" data-hi="परिवार समूह">Family Group</button>
+      <button class="nav-tab" onclick="showUserTab('settings')" id="utab-settings" data-en="Settings" data-hi="सेटिंग्स">Settings</button>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="upanel-profile">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👤 <span data-en="My Information" data-hi="मेरी जानकारी">My Information</span></div>
+          <span id="user-status-badge" class="tag tag-new">Active</span>
+        </div>
+        <div class="alert alert-info" id="pending-edit-notice" style="display:none;">
+          ℹ️ <span data-en="You have a pending edit request awaiting admin approval." data-hi="आपका संपादन अनुरोध व्यवस्थापक की स्वीकृति के लिए लंबित है।">You have a pending edit request awaiting admin approval.</span>
+        </div>
+        <div class="profile-grid" id="user-profile-display"></div>
+      </div>
+    </div>
+
+    <!-- EDIT REQUEST TAB -->
+    <div id="upanel-edit" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✏️ <span data-en="Request Information Change" data-hi="जानकारी बदलने का अनुरोध">Request Information Change</span></div>
+        </div>
+        <div class="alert alert-warn">
+          ⚠️ <span data-en="Your request will be sent to the admin for approval before changes are applied." data-hi="आपका अनुरोध लागू होने से पहले व्यवस्थापक को स्वीकृति के लिए भेजा जाएगा।">Your request will be sent to the admin for approval before changes are applied.</span>
+        </div>
+        <div id="edit-already-pending" class="alert alert-info" style="display:none;">
+          ℹ️ <span data-en="You already have a pending edit request. Wait for admin approval." data-hi="आपका पहले से एक अनुरोध लंबित है।">You already have a pending edit request. Wait for admin approval.</span>
+        </div>
+        <div id="edit-form-area">
+          <div class="input-row">
+            <div class="form-group">
+              <label data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+              <input type="text" id="edit-name">
+            </div>
+            <div class="form-group">
+              <label data-en="Father's Name" data-hi="पिता का नाम">Father's Name</label>
+              <input type="text" id="edit-father">
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="form-group">
+              <label data-en="Mother's Name" data-hi="माता का नाम">Mother's Name</label>
+              <input type="text" id="edit-mother">
+            </div>
+            <div class="form-group">
+              <label data-en="Date of Birth" data-hi="जन्म तिथि">Date of Birth</label>
+              <input type="date" id="edit-dob">
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="form-group">
+              <label data-en="Mobile Number" data-hi="मोबाइल नंबर">Mobile Number</label>
+              <input type="tel" id="edit-mobile" maxlength="10">
+            </div>
+            <div class="form-group">
+              <label data-en="Job / Occupation" data-hi="नौकरी / व्यवसाय">Job / Occupation</label>
+              <input type="text" id="edit-job">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Address" data-hi="पता">Address</label>
+            <input type="text" id="edit-address">
+          </div>
+          <div class="form-group">
+            <label data-en="Reason for Change" data-hi="बदलाव का कारण">Reason for Change</label>
+            <textarea id="edit-reason" placeholder="Why do you want to change this information?"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitEditRequest()" data-en="Submit Request" data-hi="अनुरोध भेजें">Submit Request</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISSUES TAB (USER) -->
+    <div id="upanel-issues" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚨 <span data-en="Report an Issue" data-hi="समस्या रिपोर्ट करें">Report an Issue</span></div>
+        </div>
+        <div class="form-group">
+          <label data-en="Issue Title" data-hi="समस्या का शीर्षक">Issue Title</label>
+          <input type="text" id="issue-title" placeholder="Brief title of the issue">
+        </div>
+        <div class="form-group">
+          <label data-en="Category" data-hi="श्रेणी">Category</label>
+          <select id="issue-cat">
+            <option data-en="Water Supply" data-hi="जल आपूर्ति">Water Supply</option>
+            <option data-en="Roads & Pathways" data-hi="सड़कें और रास्ते">Roads & Pathways</option>
+            <option data-en="Electricity" data-hi="बिजली">Electricity</option>
+            <option data-en="Health & Sanitation" data-hi="स्वास्थ्य एवं स्वच्छता">Health & Sanitation</option>
+            <option data-en="Education" data-hi="शिक्षा">Education</option>
+            <option data-en="Data Error / Field Issue" data-hi="डेटा त्रुटि / फ़ील्ड समस्या">Data Error / Field Issue</option>
+            <option data-en="Other" data-hi="अन्य">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Description" data-hi="विवरण">Description</label>
+          <textarea id="issue-desc" placeholder="Describe the issue in detail..."></textarea>
+        </div>
+        <button class="btn btn-accent" onclick="submitIssue()">
+          🚨 <span data-en="Submit Issue" data-hi="समस्या भेजें">Submit Issue</span>
+        </button>
+      </div>
+      <div class="card">
+        <div class="section-title">📋 <span data-en="My Submitted Issues" data-hi="मेरी सबमिट की गई समस्याएं">My Submitted Issues</span></div>
+        <div id="my-issues-list"></div>
+      </div>
+    </div>
+
+    <!-- FAMILY TAB -->
+    <div id="upanel-family" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👨‍👩‍👧‍👦 <span data-en="Family Group" data-hi="परिवार समूह">Family Group</span></div>
+        </div>
+        <div id="my-family-info"></div>
+        <div class="divider"></div>
+        <div class="section-title" data-en="Create New Family Group" data-hi="नया परिवार समूह बनाएं">Create New Family Group</div>
+        <div class="form-group">
+          <label data-en="Family Group Name" data-hi="परिवार समूह का नाम">Family Group Name</label>
+          <input type="text" id="family-name" placeholder="e.g. Hooda Family">
+        </div>
+        <button class="btn btn-success" onclick="createFamily()" data-en="Create Family Group" data-hi="परिवार समूह बनाएं">Create Family Group</button>
+        <div class="divider"></div>
+        <div class="section-title" data-en="Join a Family Group" data-hi="परिवार समूह में शामिल हों">Join a Family Group</div>
+        <div id="joinable-families"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="upanel-settings" style="display:none;">
+      <div class="card">
+        <div class="settings-section">
+          <div class="settings-label">🎨 <span data-en="Theme" data-hi="थीम">Theme</span></div>
+          <div class="theme-grid">
+            <button class="theme-btn" onclick="setTheme('default')" data-en="Default" data-hi="डिफ़ॉल्ट">Default</button>
+            <button class="theme-btn" onclick="setTheme('dark')" data-en="Dark" data-hi="डार्क">Dark</button>
+            <button class="theme-btn" onclick="setTheme('green')" data-en="Nature" data-hi="प्रकृति">Nature</button>
+            <button class="theme-btn" onclick="setTheme('saffron')" data-en="Saffron" data-hi="केसरिया">Saffron</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="settings-section">
+          <div class="settings-label">🔑 <span data-en="Change Password" data-hi="पासवर्ड बदलें">Change Password</span></div>
+          <div class="form-group">
+            <label data-en="Current Password" data-hi="वर्तमान पासवर्ड">Current Password</label>
+            <input type="password" id="u-cur-pass">
+          </div>
+          <div class="form-group">
+            <label data-en="New Password" data-hi="नया पासवर्ड">New Password</label>
+            <input type="password" id="u-new-pass">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="changeUserPass()" data-en="Update Password" data-hi="पासवर्ड अपडेट करें">Update Password</button>
+          <div id="pass-msg" style="margin-top:10px;"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="settings-section">
+          <div class="settings-label">📱 <span data-en="Edit Login Mobile" data-hi="लॉगिन मोबाइल संपादित करें">Edit Login Mobile</span></div>
+          <div class="form-group">
+            <label data-en="New Mobile Number" data-hi="नया मोबाइल नंबर">New Mobile Number</label>
+            <input type="tel" id="u-new-mobile" maxlength="10">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="changeUserMobile()" data-en="Update Mobile" data-hi="मोबाइल अपडेट करें">Update Mobile</button>
+          <div id="mobile-msg" style="margin-top:10px;"></div>
+        </div>
+        <div class="divider"></div>
+        <button class="btn btn-danger btn-sm" onclick="logout()">🚪 <span data-en="Logout" data-hi="लॉगआउट">Logout</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: ADMIN DASHBOARD ===== -->
+<div class="screen" id="admin-dashboard">
+  <div class="topbar">
+    <span class="topbar-logo">🔐</span>
+    <div class="topbar-title">
+      <span data-en="Admin Panel" data-hi="व्यवस्थापक पैनल">Admin Panel</span>
+      <small data-en="Chamarian Village" data-hi="ग्राम चमारियान">Chamarian Village</small>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="notif-btn" onclick="showAdminTab('requests')" title="Pending">
+        🔔<span class="badge" id="notif-count" style="display:none">0</span>
+      </button>
+      <button class="icon-btn" onclick="showAdminTab('settings')" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="logout()" title="Logout">🚪</button>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showAdminTab('overview')" id="atab-overview" data-en="Overview" data-hi="अवलोकन">Overview</button>
+      <button class="nav-tab" onclick="showAdminTab('users')" id="atab-users" data-en="All Users" data-hi="सभी उपयोगकर्ता">All Users</button>
+      <button class="nav-tab" onclick="showAdminTab('requests')" id="atab-requests" data-en="Requests" data-hi="अनुरोध">Requests</button>
+      <button class="nav-tab" onclick="showAdminTab('issues')" id="atab-issues" data-en="Issues" data-hi="समस्याएं">Issues</button>
+      <button class="nav-tab" onclick="showAdminTab('families')" id="atab-families" data-en="Families" data-hi="परिवार">Families</button>
+      <button class="nav-tab" onclick="showAdminTab('settings')" id="atab-settings" data-en="Settings" data-hi="सेटिंग्स">Settings</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="apanel-overview">
+      <div class="stats-grid" id="admin-stats"></div>
+      <div class="card">
+        <div class="section-title">📋 <span data-en="Recent Activity" data-hi="हाल की गतिविधि">Recent Activity</span></div>
+        <div id="admin-recent"></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="apanel-users" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👥 <span data-en="Registered Users" data-hi="पंजीकृत उपयोगकर्ता">Registered Users</span></div>
+        </div>
+        <input type="text" class="search-bar" id="user-search" placeholder="🔍 Search by name, mobile..." oninput="renderAdminUsers()">
+        <div id="admin-user-list"></div>
+      </div>
+    </div>
+
+    <!-- REQUESTS -->
+    <div id="apanel-requests" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⏳ <span data-en="Pending Edit Requests" data-hi="लंबित संपादन अनुरोध">Pending Edit Requests</span></div>
+        </div>
+        <div id="admin-requests-list"></div>
+      </div>
+    </div>
+
+    <!-- ISSUES ADMIN -->
+    <div id="apanel-issues" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚨 <span data-en="All Issues" data-hi="सभी समस्याएं">All Issues</span></div>
+        </div>
+        <div id="admin-issues-list"></div>
+      </div>
+    </div>
+
+    <!-- FAMILIES ADMIN -->
+    <div id="apanel-families" style="display:none;">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px;">👨‍👩‍👧‍👦 <span data-en="Family Groups" data-hi="परिवार समूह">Family Groups</span></div>
+        <div id="admin-families-list"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN SETTINGS -->
+    <div id="apanel-settings" style="display:none;">
+      <div class="card">
+        <div class="settings-section">
+          <div class="settings-label">🎨 <span data-en="Theme" data-hi="थीम">Theme</span></div>
+          <div class="theme-grid">
+            <button class="theme-btn" onclick="setTheme('default')" data-en="Default" data-hi="डिफ़ॉल्ट">Default</button>
+            <button class="theme-btn" onclick="setTheme('dark')" data-en="Dark" data-hi="डार्क">Dark</button>
+            <button class="theme-btn" onclick="setTheme('green')" data-en="Nature" data-hi="प्रकृति">Nature</button>
+            <button class="theme-btn" onclick="setTheme('saffron')" data-en="Saffron" data-hi="केसरिया">Saffron</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="settings-section">
+          <div class="settings-label">🔑 <span data-en="Change Admin Password" data-hi="व्यवस्थापक पासवर्ड बदलें">Change Admin Password</span></div>
+          <div class="form-group">
+            <label data-en="Current Password" data-hi="वर्तमान पासवर्ड">Current Password</label>
+            <input type="password" id="a-cur-pass">
+          </div>
+          <div class="form-group">
+            <label data-en="New Password" data-hi="नया पासवर्ड">New Password</label>
+            <input type="password" id="a-new-pass">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="changeAdminPass()" data-en="Update Password" data-hi="पासवर्ड अपडेट करें">Update Password</button>
+          <div id="a-pass-msg" style="margin-top:10px;"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="settings-section">
+          <div class="settings-label">📱 <span data-en="Change Admin Mobile" data-hi="व्यवस्थापक मोबाइल बदलें">Change Admin Mobile</span></div>
+          <div class="form-group">
+            <label data-en="New Mobile Number" data-hi="नया मोबाइल नंबर">New Mobile Number</label>
+            <input type="tel" id="a-new-mobile" maxlength="10">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="changeAdminMobile()" data-en="Update Mobile" data-hi="मोबाइल अपडेट करें">Update Mobile</button>
+          <div id="a-mobile-msg" style="margin-top:10px;"></div>
+        </div>
+        <div class="divider"></div>
+        <button class="btn btn-danger btn-sm" onclick="logout()">🚪 <span data-en="Logout" data-hi="लॉगआउट">Logout</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: View User (Admin) -->
+<div class="modal-overlay" id="view-user-modal">
+  <div class="modal">
+    <div class="modal-title">
+      👤 <span id="modal-user-title" data-en="User Details" data-hi="उपयोगकर्ता विवरण">User Details</span>
+      <button class="close-btn" onclick="closeModal('view-user-modal')">✕</button>
+    </div>
+    <div id="modal-user-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: Toast -->
+<div id="toast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:12px 24px;border-radius:30px;font-size:0.9rem;z-index:99999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;"></div>
+
+<div class="watermark" data-en="Chamarian Village Portal · Haryana · India" data-hi="चमारियान ग्राम पोर्टल · हरियाणा · भारत">Chamarian Village Portal · Haryana · India</div>
+
+<script>
+// ===================== STATE =====================
+let state = {
+  lang: 'en',
+  theme: 'default',
+  currentUser: null, // logged in user object
+  isAdmin: false,
+  adminCreds: { mobile: '9499323132', password: 'MUNENDER_HOODA' },
+  users: [],
+  editRequests: [],
+  issues: [],
+  families: []
+};
+
+// ===================== STORAGE =====================
+function save() { localStorage.setItem('cv_state', JSON.stringify(state)); }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem('cv_state'));
+    if (d) {
+      state.adminCreds = d.adminCreds || state.adminCreds;
+      state.users = d.users || [];
+      state.editRequests = d.editRequests || [];
+      state.issues = d.issues || [];
+      state.families = d.families || [];
+      state.theme = d.theme || 'default';
+      state.lang = d.lang || 'en';
+    }
+  } catch(e) {}
+}
+
+// ===================== SCREEN NAV =====================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===================== LANGUAGE =====================
+function toggleLang() {
+  state.lang = state.lang === 'en' ? 'hi' : 'en';
+  document.getElementById('langBtn').textContent = state.lang === 'en' ? '🌐 हिंदी' : '🌐 English';
+  document.body.className = state.lang === 'hi' ? 'hindi' : '';
+  applyLang();
+  save();
+}
+function applyLang() {
+  const l = state.lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (l === 'hi' && el.dataset.hi) el.textContent = el.dataset.hi;
+    else if (el.dataset.en) el.textContent = el.dataset.en;
+  });
+  document.getElementById('langBtn').textContent = l === 'en' ? '🌐 हिंदी' : '🌐 English';
+  document.body.className = l === 'hi' ? 'hindi' : '';
+  // Update select options
+  document.querySelectorAll('select option[data-en]').forEach(opt => {
+    opt.textContent = l === 'hi' && opt.dataset.hi ? opt.dataset.hi : opt.dataset.en;
+  });
+}
+
+// ===================== THEME =====================
+function setTheme(t) {
+  state.theme = t;
+  document.documentElement.dataset.theme = t === 'default' ? '' : t;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  save();
+  toast(state.lang === 'hi' ? 'थीम बदली गई' : 'Theme applied');
+}
+
+// ===================== TOAST =====================
+function toast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', dur);
+}
+
+// ===================== AUTH =====================
+function userLogin() {
+  const mobile = document.getElementById('login-mobile').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-err');
+  const user = state.users.find(u => u.mobile === mobile && u.password === pass);
+  if (!user) { err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ गलत मोबाइल या पासवर्ड' : '❌ Invalid mobile or password'; return; }
+  err.style.display='none';
+  state.currentUser = user;
+  state.isAdmin = false;
+  save();
+  openUserDashboard();
+}
+
+function adminLogin() {
+  const mobile = document.getElementById('admin-mobile').value.trim();
+  const pass = document.getElementById('admin-pass').value;
+  const err = document.getElementById('admin-err');
+  if (mobile !== state.adminCreds.mobile || pass !== state.adminCreds.password) {
+    err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ व्यवस्थापक क्रेडेंशियल गलत हैं' : '❌ Invalid admin credentials';
+    return;
+  }
+  err.style.display='none';
+  state.isAdmin = true; state.currentUser = null;
+  save();
+  openAdminDashboard();
+}
+
+function doRegister() {
+  const fields = ['reg-name','reg-father','reg-mother','reg-dob','reg-mobile','reg-job','reg-address','reg-pass','reg-pass2'];
+  const vals = {};
+  fields.forEach(f => vals[f] = document.getElementById(f).value.trim());
+  const err = document.getElementById('reg-err');
+  const ok = document.getElementById('reg-ok');
+  err.style.display='none'; ok.style.display='none';
+
+  if (!vals['reg-name'] || !vals['reg-mobile'] || !vals['reg-pass']) {
+    err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ कृपया सभी आवश्यक फ़ील्ड भरें' : '❌ Please fill all required fields'; return;
+  }
+  if (vals['reg-mobile'].length !== 10 || isNaN(vals['reg-mobile'])) {
+    err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ मोबाइल 10 अंक होना चाहिए' : '❌ Mobile must be 10 digits'; return;
+  }
+  if (vals['reg-pass'] !== vals['reg-pass2']) {
+    err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ पासवर्ड मेल नहीं खाते' : '❌ Passwords do not match'; return;
+  }
+  if (state.users.find(u => u.mobile === vals['reg-mobile'])) {
+    err.style.display='flex'; err.textContent = state.lang==='hi' ? '❌ यह मोबाइल पहले से पंजीकृत है' : '❌ Mobile already registered'; return;
+  }
+  const user = {
+    id: Date.now(),
+    name: vals['reg-name'],
+    father: vals['reg-father'],
+    mother: vals['reg-mother'],
+    dob: vals['reg-dob'],
+    mobile: vals['reg-mobile'],
+    job: vals['reg-job'],
+    address: vals['reg-address'],
+    password: vals['reg-pass'],
+    village: 'Chamarian',
+    joinedAt: new Date().toLocaleDateString()
+  };
+  state.users.push(user);
+  save();
+  ok.style.display='flex'; ok.textContent = state.lang==='hi' ? '✅ पंजीकरण सफल! अब लॉगिन करें।' : '✅ Registration successful! Please login.';
+  fields.forEach(f => document.getElementById(f).value='');
+  setTimeout(() => showScreen('login-user'), 1800);
+}
+
+function logout() {
+  state.currentUser = null; state.isAdmin = false; save();
+  showScreen('landing');
+  toast(state.lang==='hi' ? 'लॉगआउट सफल' : 'Logged out');
+}
+
+// ===================== USER DASHBOARD =====================
+function openUserDashboard() {
+  showScreen('user-dashboard');
+  document.getElementById('user-topbar-name').textContent = state.currentUser.name;
+  showUserTab('profile');
+}
+
+function showUserTab(tab) {
+  ['profile','edit','issues','family','settings'].forEach(t => {
+    document.getElementById('upanel-'+t).style.display = 'none';
+    const btn = document.getElementById('utab-'+t);
+    if(btn) btn.classList.remove('active');
+  });
+  document.getElementById('upanel-'+tab).style.display = 'block';
+  const btn = document.getElementById('utab-'+tab);
+  if(btn) btn.classList.add('active');
+  if(tab==='profile') renderUserProfile();
+  if(tab==='edit') populateEditForm();
+  if(tab==='issues') renderMyIssues();
+  if(tab==='family') renderFamilyTab();
+}
+
+function renderUserProfile() {
+  const u = state.currentUser;
+  const fields = [
+    {label: state.lang==='hi'?'नाम':'Name', val: u.name},
+    {label: state.lang==='hi'?'पिता का नाम':'Father\'s Name', val: u.father||'-'},
+    {label: state.lang==='hi'?'माता का नाम':'Mother\'s Name', val: u.mother||'-'},
+    {label: state.lang==='hi'?'जन्म तिथि':'Date of Birth', val: u.dob||'-'},
+    {label: state.lang==='hi'?'मोबाइल':'Mobile', val: u.mobile},
+    {label: state.lang==='hi'?'नौकरी':'Job', val: u.job||'-'},
+    {label: state.lang==='hi'?'पता':'Address', val: u.address||'-'},
+    {label: state.lang==='hi'?'गाँव':'Village', val: 'Chamarian'},
+  ];
+  document.getElementById('user-profile-display').innerHTML = fields.map(f =>
+    `<div class="profile-field"><div class="field-label">${f.label}</div><div class="field-value">${f.val}</div></div>`
+  ).join('');
+  const pending = state.editRequests.find(r => r.userId===state.currentUser.id && r.status==='pending');
+  document.getElementById('pending-edit-notice').style.display = pending ? 'flex' : 'none';
+}
+
+function populateEditForm() {
+  const pending = state.editRequests.find(r => r.userId===state.currentUser.id && r.status==='pending');
+  document.getElementById('edit-already-pending').style.display = pending ? 'flex' : 'none';
+  document.getElementById('edit-form-area').style.display = pending ? 'none' : 'block';
+  if (!pending) {
+    const u = state.currentUser;
+    document.getElementById('edit-name').value = u.name||'';
+    document.getElementById('edit-father').value = u.father||'';
+    document.getElementById('edit-mother').value = u.mother||'';
+    document.getElementById('edit-dob').value = u.dob||'';
+    document.getElementById('edit-mobile').value = u.mobile||'';
+    document.getElementById('edit-job').value = u.job||'';
+    document.getElementById('edit-address').value = u.address||'';
+  }
+}
+
+function submitEditRequest() {
+  const req = {
+    id: Date.now(),
+    userId: state.currentUser.id,
+    userName: state.currentUser.name,
+    status: 'pending',
+    submittedAt: new Date().toLocaleDateString(),
+    reason: document.getElementById('edit-reason').value,
+    newData: {
+      name: document.getElementById('edit-name').value,
+      father: document.getElementById('edit-father').value,
+      mother: document.getElementById('edit-mother').value,
+      dob: document.getElementById('edit-dob').value,
+      mobile: document.getElementById('edit-mobile').value,
+      job: document.getElementById('edit-job').value,
+      address: document.getElementById('edit-address').value,
+    }
+  };
+  state.editRequests.push(req);
+  save();
+  toast(state.lang==='hi' ? '✅ अनुरोध भेजा गया' : '✅ Request submitted');
+  showUserTab('edit');
+}
+
+function submitIssue() {
+  const title = document.getElementById('issue-title').value.trim();
+  const cat = document.getElementById('issue-cat').value;
+  const desc = document.getElementById('issue-desc').value.trim();
+  if (!title || !desc) { toast(state.lang==='hi'?'❌ शीर्षक और विवरण आवश्यक है':'❌ Title and description required'); return; }
+  state.issues.push({
+    id: Date.now(), userId: state.currentUser.id, userName: state.currentUser.name,
+    title, category: cat, description: desc, status: 'open',
+    date: new Date().toLocaleDateString()
+  });
+  save();
+  document.getElementById('issue-title').value='';
+  document.getElementById('issue-desc').value='';
+  toast(state.lang==='hi' ? '✅ समस्या सबमिट की गई' : '✅ Issue submitted');
+  renderMyIssues();
+}
+
+function renderMyIssues() {
+  const myIssues = state.issues.filter(i => i.userId===state.currentUser.id);
+  const el = document.getElementById('my-issues-list');
+  if (!myIssues.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><span>${state.lang==='hi'?'कोई समस्या नहीं':'No issues submitted'}</span></div>`; return; }
+  el.innerHTML = myIssues.map(i => `
+    <div class="issue-item ${i.status==='resolved'?'resolved':''}">
+      <div class="issue-title">${i.title} <span class="tag ${i.status==='resolved'?'tag-resolved':'tag-pending'}">${i.status==='resolved'?(state.lang==='hi'?'हल हुई':'Resolved'):(state.lang==='hi'?'लंबित':'Pending')}</span></div>
+      <div class="issue-body">${i.description}</div>
+      <div class="issue-meta"><span>📁 ${i.category}</span><span>📅 ${i.date}</span></div>
+    </div>`).join('');
+}
+
+function renderFamilyTab() {
+  const myFam = state.families.find(f => f.members.includes(state.currentUser.id));
+  const el = document.getElementById('my-family-info');
+  if (myFam) {
+    const memberNames = myFam.members.map(mid => {
+      if (mid===state.currentUser.id) return state.currentUser.name+' ('+( state.lang==='hi'?'आप':'You')+')';
+      const u = state.users.find(x=>x.id===mid);
+      return u ? u.name : '?';
+    });
+    el.innerHTML = `<div class="alert alert-success">✅ ${state.lang==='hi'?'आप':'You'} <b>${myFam.name}</b> ${state.lang==='hi'?'का हिस्सा हैं':'family group'}</div>
+      <div class="family-card">
+        <div class="family-head"><div class="user-avatar">👨‍👩‍👧</div><div><div class="family-name">${myFam.name}</div><div style="font-size:0.8rem;color:var(--text-muted)">${memberNames.length} ${state.lang==='hi'?'सदस्य':'members'} · ${state.lang==='hi'?'बनाई':'Created'}: ${myFam.createdAt}</div></div></div>
+        <div class="family-members">${memberNames.map(n=>`<div class="member-chip">👤 ${n}</div>`).join('')}</div>
+        <div style="margin-top:12px;"><button class="btn btn-danger btn-sm" onclick="leaveFamily(${myFam.id})">${state.lang==='hi'?'समूह छोड़ें':'Leave Group'}</button></div>
+      </div>`;
+  } else {
+    el.innerHTML = `<div class="alert alert-info">ℹ️ ${state.lang==='hi'?'आप अभी किसी परिवार समूह में नहीं हैं।':'You are not part of any family group yet.'}</div>`;
+  }
+  // joinable families
+  const joinable = state.families.filter(f => !f.members.includes(state.currentUser.id));
+  const jel = document.getElementById('joinable-families');
+  if (!joinable.length) { jel.innerHTML = `<div style="color:var(--text-muted);font-size:0.9rem">${state.lang==='hi'?'कोई परिवार समूह उपलब्ध नहीं':'No family groups available to join'}</div>`; return; }
+  jel.innerHTML = joinable.map(f=>`
+    <div class="user-item">
+      <div class="user-avatar">👨‍👩‍👧</div>
+      <div class="user-info"><div class="user-name">${f.name}</div><div class="user-meta">${f.members.length} ${state.lang==='hi'?'सदस्य':'members'}</div></div>
+      ${myFam?'':` <button class="btn btn-success btn-xs" onclick="joinFamily(${f.id})">${state.lang==='hi'?'शामिल हों':'Join'}</button>`}
+    </div>`).join('');
+}
+
+function createFamily() {
+  const name = document.getElementById('family-name').value.trim();
+  if (!name) { toast(state.lang==='hi'?'❌ नाम आवश्यक है':'❌ Name required'); return; }
+  const existing = state.families.find(f => f.members.includes(state.currentUser.id));
+  if (existing) { toast(state.lang==='hi'?'❌ पहले से एक समूह में हैं':'❌ Already in a family group'); return; }
+  state.families.push({ id: Date.now(), name, members:[state.currentUser.id], createdBy: state.currentUser.id, createdAt: new Date().toLocaleDateString() });
+  document.getElementById('family-name').value='';
+  save();
+  toast(state.lang==='hi'?'✅ परिवार समूह बनाया गया':'✅ Family group created');
+  renderFamilyTab();
+}
+
+function joinFamily(fid) {
+  const existing = state.families.find(f => f.members.includes(state.currentUser.id));
+  if (existing) { toast(state.lang==='hi'?'पहले वर्तमान समूह छोड़ें':'Leave current group first'); return; }
+  const fam = state.families.find(f=>f.id===fid);
+  if (fam) { fam.members.push(state.currentUser.id); save(); toast(state.lang==='hi'?'✅ समूह में शामिल हो गए':'✅ Joined family group'); renderFamilyTab(); }
+}
+
+function leaveFamily(fid) {
+  const fam = state.families.find(f=>f.id===fid);
+  if (fam) { fam.members = fam.members.filter(m=>m!==state.currentUser.id); if(!fam.members.length) state.families=state.families.filter(f=>f.id!==fid); save(); toast(state.lang==='hi'?'समूह छोड़ दिया':'Left the group'); renderFamilyTab(); }
+}
+
+function changeUserPass() {
+  const cur = document.getElementById('u-cur-pass').value;
+  const nw = document.getElementById('u-new-pass').value;
+  const el = document.getElementById('pass-msg');
+  if (cur !== state.currentUser.password) { el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'वर्तमान पासवर्ड गलत':'Current password incorrect')+'</div>'; return; }
+  if (!nw) { el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'नया पासवर्ड डालें':'Enter new password')+'</div>'; return; }
+  const idx = state.users.findIndex(u=>u.id===state.currentUser.id);
+  state.users[idx].password = nw; state.currentUser.password = nw;
+  save(); el.innerHTML='<div class="alert alert-success">✅ '+(state.lang==='hi'?'पासवर्ड बदला गया':'Password updated')+'</div>';
+}
+
+function changeUserMobile() {
+  const nm = document.getElementById('u-new-mobile').value.trim();
+  const el = document.getElementById('mobile-msg');
+  if (nm.length!==10||isNaN(nm)) { el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'10 अंक का मोबाइल':'10 digit mobile')+'</div>'; return; }
+  if (state.users.find(u=>u.mobile===nm&&u.id!==state.currentUser.id)) { el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'यह मोबाइल पहले से है':'Mobile already in use')+'</div>'; return; }
+  const idx = state.users.findIndex(u=>u.id===state.currentUser.id);
+  state.users[idx].mobile=nm; state.currentUser.mobile=nm;
+  save(); el.innerHTML='<div class="alert alert-success">✅ '+(state.lang==='hi'?'मोबाइल अपडेट हुआ':'Mobile updated')+'</div>';
+}
+
+// ===================== ADMIN DASHBOARD =====================
+function openAdminDashboard() {
+  showScreen('admin-dashboard');
+  showAdminTab('overview');
+  updateNotifBadge();
+}
+
+function updateNotifBadge() {
+  const count = state.editRequests.filter(r=>r.status==='pending').length + state.issues.filter(i=>i.status==='open').length;
+  const el = document.getElementById('notif-count');
+  el.style.display = count ? 'flex' : 'none';
+  el.textContent = count;
+}
+
+function showAdminTab(tab) {
+  ['overview','users','requests','issues','families','settings'].forEach(t => {
+    document.getElementById('apanel-'+t).style.display='none';
+    const btn=document.getElementById('atab-'+t);
+    if(btn) btn.classList.remove('active');
+  });
+  document.getElementById('apanel-'+tab).style.display='block';
+  const btn=document.getElementById('atab-'+tab);
+  if(btn) btn.classList.add('active');
+  if(tab==='overview') renderAdminOverview();
+  if(tab==='users') renderAdminUsers();
+  if(tab==='requests') renderAdminRequests();
+  if(tab==='issues') renderAdminIssues();
+  if(tab==='families') renderAdminFamilies();
+  updateNotifBadge();
+}
+
+function renderAdminOverview() {
+  const stats = [
+    {num: state.users.length, label: state.lang==='hi'?'पंजीकृत उपयोगकर्ता':'Registered Users', icon:'👥'},
+    {num: state.editRequests.filter(r=>r.status==='pending').length, label: state.lang==='hi'?'लंबित अनुरोध':'Pending Requests', icon:'⏳'},
+    {num: state.issues.filter(i=>i.status==='open').length, label: state.lang==='hi'?'खुली समस्याएं':'Open Issues', icon:'🚨'},
+    {num: state.families.length, label: state.lang==='hi'?'परिवार समूह':'Family Groups', icon:'👨‍👩‍👧'},
+  ];
+  document.getElementById('admin-stats').innerHTML = stats.map(s=>`
+    <div class="stat-card"><div style="font-size:1.8rem">${s.icon}</div><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join('');
+  const recent = [...state.editRequests.slice(-3).map(r=>({icon:'✏️',text:r.userName+(state.lang==='hi'?' ने संपादन अनुरोध भेजा':' requested edit'),date:r.submittedAt})),
+    ...state.issues.slice(-3).map(i=>({icon:'🚨',text:i.userName+': '+i.title,date:i.date}))].slice(0,5);
+  document.getElementById('admin-recent').innerHTML = recent.length ? recent.map(r=>`
+    <div class="user-item">${r.icon} <div class="user-info"><div class="user-name">${r.text}</div><div class="user-meta">📅 ${r.date}</div></div></div>`).join('')
+    : `<div class="empty-state"><div class="empty-icon">🕊️</div>${state.lang==='hi'?'कोई हालिया गतिविधि नहीं':'No recent activity'}</div>`;
+}
+
+function renderAdminUsers() {
+  const q = (document.getElementById('user-search')||{value:''}).value.toLowerCase();
+  const users = state.users.filter(u => !q || u.name.toLowerCase().includes(q) || u.mobile.includes(q));
+  const el = document.getElementById('admin-user-list');
+  if (!users.length) { el.innerHTML=`<div class="empty-state"><div class="empty-icon">👥</div>${state.lang==='hi'?'कोई उपयोगकर्ता नहीं':'No users found'}</div>`; return; }
+  el.innerHTML = users.map(u => `
+    <div class="user-item">
+      <div class="user-avatar">${u.name.charAt(0).toUpperCase()}</div>
+      <div class="user-info">
+        <div class="user-name">${u.name}</div>
+        <div class="user-meta">📱 ${u.mobile} · 💼 ${u.job||'-'} · 📅 ${u.joinedAt}</div>
+      </div>
+      <div class="user-actions">
+        <button class="btn btn-primary btn-xs" onclick="viewUser(${u.id})">${state.lang==='hi'?'देखें':'View'}</button>
+      </div>
+    </div>`).join('');
+}
+
+function viewUser(uid) {
+  const u = state.users.find(x=>x.id===uid);
+  if (!u) return;
+  const fields = [
+    ['Name / नाम', u.name], ['Father / पिता', u.father], ['Mother / माता', u.mother],
+    ['DOB / जन्मतिथि', u.dob], ['Mobile / मोबाइल', u.mobile], ['Job / नौकरी', u.job],
+    ['Address / पता', u.address], ['Village / गाँव', 'Chamarian'], ['Joined / पंजीकरण', u.joinedAt]
+  ];
+  document.getElementById('modal-user-title').textContent = u.name+' — Details';
+  document.getElementById('modal-user-body').innerHTML = `
+    <div class="profile-grid">${fields.map(f=>`<div class="profile-field"><div class="field-label">${f[0]}</div><div class="field-value">${f[1]||'-'}</div></div>`).join('')}</div>`;
+  openModal('view-user-modal');
+}
+
+function renderAdminRequests() {
+  const reqs = state.editRequests.filter(r=>r.status==='pending');
+  const el = document.getElementById('admin-requests-list');
+  if (!reqs.length) { el.innerHTML=`<div class="empty-state"><div class="empty-icon">✅</div>${state.lang==='hi'?'कोई लंबित अनुरोध नहीं':'No pending requests'}</div>`; return; }
+  el.innerHTML = reqs.map(r => {
+    const oldUser = state.users.find(u=>u.id===r.userId)||{};
+    const changes = Object.keys(r.newData).filter(k=>r.newData[k] && r.newData[k]!==oldUser[k]).map(k=>`<b>${k}</b>: "${oldUser[k]||'-'}" → "<span>${r.newData[k]}</span>"`).join(', ');
+    return `<div class="req-item">
+      <div class="req-title">✏️ ${r.userName} <span class="tag tag-pending">${state.lang==='hi'?'लंबित':'Pending'}</span></div>
+      <div class="req-changes">${state.lang==='hi'?'बदलाव':'Changes'}: ${changes||state.lang==='hi'?'कोई बदलाव नहीं':'None detected'}</div>
+      ${r.reason?`<div class="req-changes">${state.lang==='hi'?'कारण':'Reason'}: ${r.reason}</div>`:''}
+      <div class="req-changes">📅 ${r.submittedAt}</div>
+      <div class="req-actions">
+        <button class="btn btn-success btn-xs" onclick="approveRequest(${r.id})">✅ ${state.lang==='hi'?'स्वीकृत':'Approve'}</button>
+        <button class="btn btn-danger btn-xs" onclick="rejectRequest(${r.id})">❌ ${state.lang==='hi'?'अस्वीकार':'Reject'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function approveRequest(rid) {
+  const req = state.editRequests.find(r=>r.id===rid);
+  if (!req) return;
+  const idx = state.users.findIndex(u=>u.id===req.userId);
+  if (idx>=0) Object.assign(state.users[idx], req.newData);
+  req.status = 'approved';
+  save();
+  toast(state.lang==='hi'?'✅ अनुरोध स्वीकृत':'✅ Request approved');
+  renderAdminRequests(); updateNotifBadge();
+}
+
+function rejectRequest(rid) {
+  const req = state.editRequests.find(r=>r.id===rid);
+  if (req) { req.status='rejected'; save(); toast(state.lang==='hi'?'❌ अनुरोध अस्वीकार':'❌ Request rejected'); renderAdminRequests(); updateNotifBadge(); }
+}
+
+function renderAdminIssues() {
+  const el = document.getElementById('admin-issues-list');
+  if (!state.issues.length) { el.innerHTML=`<div class="empty-state"><div class="empty-icon">✅</div>${state.lang==='hi'?'कोई समस्या नहीं':'No issues reported'}</div>`; return; }
+  el.innerHTML = [...state.issues].reverse().map(i=>`
+    <div class="issue-item ${i.status==='resolved'?'resolved':''}">
+      <div class="issue-title">${i.title} <span class="tag ${i.status==='resolved'?'tag-resolved':'tag-pending'}">${i.status==='resolved'?(state.lang==='hi'?'हल हुई':'Resolved'):(state.lang==='hi'?'खुली':'Open')}</span></div>
+      <div class="issue-body">${i.description}</div>
+      <div class="issue-meta"><span>👤 ${i.userName}</span><span>📁 ${i.category}</span><span>📅 ${i.date}</span></div>
+      ${i.status!=='resolved'?`<div style="margin-top:10px;"><button class="btn btn-success btn-xs" onclick="resolveIssue(${i.id})">✅ ${state.lang==='hi'?'हल हुई':'Mark Resolved'}</button></div>`:''}
+    </div>`).join('');
+}
+
+function resolveIssue(iid) {
+  const iss = state.issues.find(i=>i.id===iid);
+  if (iss) { iss.status='resolved'; save(); toast(state.lang==='hi'?'समस्या हल हुई':'Issue marked resolved'); renderAdminIssues(); updateNotifBadge(); }
+}
+
+function renderAdminFamilies() {
+  const el = document.getElementById('admin-families-list');
+  if (!state.families.length) { el.innerHTML=`<div class="empty-state"><div class="empty-icon">👨‍👩‍👧</div>${state.lang==='hi'?'कोई परिवार समूह नहीं':'No family groups'}</div>`; return; }
+  el.innerHTML = state.families.map(f=>{
+    const memberNames = f.members.map(mid=>{const u=state.users.find(x=>x.id===mid);return u?u.name:'?';});
+    return `<div class="family-card">
+      <div class="family-head"><div class="user-avatar">👨‍👩‍👧</div><div><div class="family-name">${f.name}</div><div style="font-size:0.8rem;color:#666">${memberNames.length} ${state.lang==='hi'?'सदस्य':'members'} · ${f.createdAt}</div></div></div>
+      <div class="family-members">${memberNames.map(n=>`<div class="member-chip">👤 ${n}</div>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function changeAdminPass() {
+  const cur = document.getElementById('a-cur-pass').value;
+  const nw = document.getElementById('a-new-pass').value;
+  const el = document.getElementById('a-pass-msg');
+  if (cur!==state.adminCreds.password){el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'गलत पासवर्ड':'Wrong password')+'</div>';return;}
+  if (!nw){el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'नया पासवर्ड डालें':'Enter new password')+'</div>';return;}
+  state.adminCreds.password=nw; save();
+  el.innerHTML='<div class="alert alert-success">✅ '+(state.lang==='hi'?'पासवर्ड बदला गया':'Password updated')+'</div>';
+}
+
+function changeAdminMobile() {
+  const nm = document.getElementById('a-new-mobile').value.trim();
+  const el = document.getElementById('a-mobile-msg');
+  if (nm.length!==10||isNaN(nm)){el.innerHTML='<div class="alert alert-error">❌ '+(state.lang==='hi'?'10 अंक का मोबाइल':'10 digit mobile')+'</div>';return;}
+  state.adminCreds.mobile=nm; save();
+  el.innerHTML='<div class="alert alert-success">✅ '+(state.lang==='hi'?'मोबाइल अपडेट हुआ':'Mobile updated')+'</div>';
+}
+
+// ===================== MODAL =====================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click', e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ===================== INIT =====================
+load();
+applyLang();
+document.documentElement.dataset.theme = state.theme === 'default' ? '' : state.theme;
+if (state.lang==='hi') document.body.className='hindi';
+
+// Check if session was active
+if (state.isAdmin) openAdminDashboard();
+else if (state.currentUser) {
+  // re-sync currentUser from users array
+  const u = state.users.find(x=>x.id===state.currentUser.id);
+  if (u) { state.currentUser=u; openUserDashboard(); }
+  else showScreen('landing');
+}
+</script>
+</body>
+</html>
